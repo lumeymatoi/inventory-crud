@@ -2,6 +2,8 @@
 
 Inventory system built with Node.js, Express and MySQL.
 
+![Inventory screenshot](screenshot.jpeg)
+
 ## Features
 - Login with hashed passwords
 - Add, edit, delete and search products
