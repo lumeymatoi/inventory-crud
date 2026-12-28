@@ -40,7 +40,12 @@ async function loadHistory() {
 }
 
 async function load() {
-  const products = await (await fetch("/products")).json();
+    const response = await fetch("/products");
+  if (response.status === 401) {
+    location.href = "login.html";
+    return;
+  }
+  const products = await response.json();
 
   const units = products.reduce((sum, p) => sum + p.quantity, 0);
   const total = products.reduce(
@@ -135,3 +140,8 @@ form.addEventListener("submit", async (e) => {
 search.addEventListener("input", filter);
 
 load();
+
+document.getElementById("logout").addEventListener("click", async () => {
+  await fetch("/logout", { method: "POST" });
+  location.href = "login.html";
+});
